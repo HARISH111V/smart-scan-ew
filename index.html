@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Scan EW Dashboard</title>
+    <!-- CSS Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Chart.js Library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="logo">
+            SMART<span>SCAN</span>
+        </div>
+        <ul class="menu">
+            <li class="active" data-page="dashboard">🏠 Dashboard</li>
+            <li data-page="smartscan">⚡ Smart Scan</li>
+            <li data-page="analytics">📊 Signal Analytics</li>
+            <li data-page="history">📈 Detection History</li>
+            <li data-page="system">⚙️ System Info</li>
+        </ul>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <div class="topbar">
+            <h1 id="pageTitle">Electronic Warfare Intelligence Dashboard</h1>
+            <div class="status">● SYSTEM ONLINE</div>
+        </div>
+
+        <!-- DASHBOARD PAGE -->
+        <section id="dashboard" class="page active-page">
+            <div class="hero">
+                <h2>Smart Scan Strategy</h2>
+                <p>
+                    An intelligent simulated scanning platform that analyzes generated spectrum activity, 
+                    identifies signal patterns, assigns priority levels and dynamically allocates scanning attention.
+                </p>
+                <button class="btn scan-trigger-btn">▶ START SMART SCAN</button>
+            </div>
+
+            <div class="cards">
+                <div class="card">
+                    <h3>TOTAL SIGNALS</h3>
+                    <div class="number" id="totalSignals">0</div>
+                    <small>Detected</small>
+                </div>
+                <div class="card">
+                    <h3>HIGH PRIORITY</h3>
+                    <div class="number" id="highSignals">0</div>
+                    <small>Requires attention</small>
+                </div>
+                <div class="card">
+                    <h3>SCAN EFFICIENCY</h3>
+                    <div class="number" id="efficiency">0%</div>
+                    <small>Optimized scan</small>
+                </div>
+                <div class="card">
+                    <h3>SCAN STATUS</h3>
+                    <div class="number" id="scanStatus">IDLE</div>
+                    <small>System state</small>
+                </div>
+            </div>
+
+            <div class="grid">
+                <div class="panel">
+                    <h2>📡 Simulated Spectrum Activity</h2>
+                    <div class="chart-box">
+                        <canvas id="spectrumChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h2>⚡ Scan Engine</h2>
+                    <div class="scan-info">
+                        <span>Progress</span>
+                        <span id="progressText">0%</span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar" id="progressBar"></div>
+                    </div>
+                    <div class="scan-log" id="scanLog">
+                        <div class="log-line">&gt; System initialized...</div>
+                        <div class="log-line">&gt; Ready for simulation.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SMART SCAN PAGE -->
+        <section id="smartscan" class="page">
+            <div class="hero">
+                <h2>⚡ Smart Scan Engine</h2>
+                <p>
+                    Start a simulated adaptive spectrum scan. The engine generates demo signals, 
+                    evaluates their strength, classifies them and assigns Low, Medium or High priority.
+                </p>
+                <button class="btn scan-trigger-btn">▶ START NEW SCAN</button>
+            </div>
+
+            <div class="panel">
+                <h2>Scan Progress</h2>
+                <div class="scan-info">
+                    <span>Current scan</span>
+                    <span id="scanPageProgress">0%</span>
+                </div>
+                <div class="progress">
+                    <div class="progress-bar" id="scanPageBar"></div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h2>🛰️ Scan Activity Log</h2>
+                <div class="scan-log" id="scanPageLog" style="height:260px">
+                    <div class="log-line">&gt; Smart Scan Engine ready.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ANALYTICS PAGE -->
+        <section id="analytics" class="page">
+            <div class="hero">
+                <h2>📊 Signal Analytics</h2>
+                <p>Analyze the latest simulated scan results and understand signal distribution and priority.</p>
+            </div>
+
+            <div class="analytics-grid">
+                <div class="analytics-card">
+                    <h3>TOTAL DETECTED</h3>
+                    <strong id="analyticsTotal">0</strong>
+                </div>
+                <div class="analytics-card">
+                    <h3>HIGH PRIORITY</h3>
+                    <strong id="analyticsHigh">0</strong>
+                </div>
+                <div class="analytics-card">
+                    <h3>EFFICIENCY</h3>
+                    <strong id="analyticsEfficiency">0%</strong>
+                </div>
+            </div>
+
+            <div class="grid" style="margin-top:20px">
+                <div class="panel">
+                    <h2>Signal Strength Distribution</h2>
+                    <div class="chart-box">
+                        <canvas id="analyticsChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h2>Priority Distribution</h2>
+                    <div class="chart-box">
+                        <canvas id="priorityChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HISTORY PAGE -->
+        <section id="history" class="page">
+            <div class="hero">
+                <h2>📈 Detection History</h2>
+                <p>View the number of simulated signals detected during previous Smart Scan sessions.</p>
+            </div>
+
+            <div class="panel">
+                <h2>Scan History</h2>
+                <div class="chart-box">
+                    <canvas id="historyChart"></canvas>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h2>Latest Detection Results</h2>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Frequency</th>
+                                <th>Strength</th>
+                                <th>Classification</th>
+                                <th>Priority</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyTable">
+                            <tr>
+                                <td colspan="5">
+                                    <div class="empty">No scan results available.</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- SYSTEM PAGE -->
+        <section id="system" class="page">
+            <div class="hero">
+                <h2>⚙️ System Information</h2>
+                <p>
+                    Smart Scan is a college demonstration project designed to illustrate adaptive 
+                    scanning and simulated signal classification.
+                </p>
+            </div>
+
+            <div class="info-grid">
+                <div>
+                    <div class="info-item">
+                        <span>PROJECT</span>
+                        <strong>Smart Scan Strategy for Electronic Warfare</strong>
+                    </div>
+                    <div class="info-item">
+                        <span>VERSION</span>
+                        <strong>1.0 Demo</strong>
+                    </div>
+                    <div class="info-item">
+                        <span>MODE</span>
+                        <strong>Simulation Only</strong>
+                    </div>
+                    <div class="info-item">
+                        <span>FRONTEND</span>
+                        <strong>HTML + CSS + JavaScript</strong>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="info-item">
+                        <span>CHART ENGINE</span>
+                        <strong>Chart.js</strong>
+                    </div>
+                    <div class="info-item">
+                        <span>DATA SOURCE</span>
+                        <strong>Generated Demo Data</strong>
+                    </div>
+                    <div class="info-item">
+                        <span>DATABASE</span>
+                        <strong>Not Required</strong>
+                    </div>
+                    <div class="info-item">
+                        <span>SYSTEM STATUS</span>
+                        <strong style="color:#38e5a1">● ONLINE</strong>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- External JavaScript File -->
+    <script src="script.js"></script>
+</body>
+</html>
